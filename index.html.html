@@ -1,0 +1,386 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gửi Cậu Trước Kỳ Thi THPTQG</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    overflow:hidden;
+    height:100vh;
+    font-family:'Segoe UI',sans-serif;
+    background:linear-gradient(
+        135deg,
+        #081120,
+        #14213d,
+        #1d3557,
+        #0b132b
+    );
+    background-size:400% 400%;
+    animation:bg 15s ease infinite;
+    color:white;
+}
+
+@keyframes bg{
+    0%{background-position:0% 50%;}
+    50%{background-position:100% 50%;}
+    100%{background-position:0% 50%;}
+}
+
+#stars{
+    position:fixed;
+    inset:0;
+    overflow:hidden;
+}
+
+.star{
+    position:absolute;
+    border-radius:50%;
+    background:white;
+    animation:twinkle 4s infinite;
+}
+
+@keyframes twinkle{
+    0%,100%{
+        opacity:.2;
+        transform:scale(1);
+    }
+    50%{
+        opacity:1;
+        transform:scale(1.8);
+    }
+}
+
+.container{
+    position:relative;
+    z-index:10;
+    width:min(900px,90%);
+    margin:auto;
+    height:100vh;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+}
+
+.quote{
+    text-align:center;
+    font-size:clamp(1.4rem,3vw,3rem);
+    line-height:1.6;
+    font-weight:600;
+    min-height:260px;
+
+    padding:30px;
+
+    opacity:0;
+    transform:translateY(30px);
+
+    transition:
+    opacity 1.2s ease,
+    transform 1.2s ease;
+
+    text-shadow:
+    0 0 20px rgba(255,255,255,.25);
+}
+
+.quote.show{
+    opacity:1;
+    transform:translateY(0);
+}
+
+.signature{
+    margin-top:25px;
+    color:#d7e3fc;
+    font-size:1rem;
+    opacity:.85;
+    text-align:center;
+}
+
+.musicBtn{
+    position:fixed;
+    bottom:25px;
+    right:25px;
+
+    border:none;
+    cursor:pointer;
+
+    padding:14px 20px;
+
+    border-radius:50px;
+
+    background:rgba(255,255,255,.15);
+    backdrop-filter:blur(10px);
+
+    color:white;
+    font-size:15px;
+
+    transition:.3s;
+}
+
+.musicBtn:hover{
+    transform:scale(1.08);
+}
+
+.shooting{
+    position:absolute;
+    width:2px;
+    height:120px;
+
+    background:
+    linear-gradient(
+    transparent,
+    rgba(255,255,255,.9));
+
+    transform:rotate(45deg);
+
+    animation:shoot 4s linear infinite;
+}
+
+@keyframes shoot{
+    from{
+        top:-150px;
+        left:-150px;
+        opacity:1;
+    }
+
+    to{
+        top:120%;
+        left:120%;
+        opacity:0;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div id="stars"></div>
+
+<div class="shooting"></div>
+
+<div class="container">
+
+    <div id="quote" class="quote"></div>
+
+    <div class="signature">
+        Dành cho một người đã cố gắng nhiều hơn những gì người khác nhìn thấy.
+    </div>
+
+</div>
+
+
+<audio id="bgm" autoplay loop controls>
+    <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+
+const messages = [
+
+`Này cậu.
+
+Nếu đang đọc những dòng này,
+thì có lẽ chỉ còn rất ít thời gian nữa
+là kỳ thi THPTQG bắt đầu.`,
+
+`12 năm.
+
+Một quãng đường dài đến mức
+người ta thường quên mất
+mình đã đi xa đến thế nào.`,
+
+`Hàng nghìn buổi sáng đến trường.
+
+Hàng nghìn trang vở.
+
+Hàng nghìn lần cố gắng.
+
+Không điều nào trong số đó là vô nghĩa.`,
+
+`Có thể gần đây cậu thất vọng về bản thân.
+
+Có thể cậu cảm thấy mình đã đánh mất chính mình.
+
+Nhưng cảm giác đó không phải toàn bộ sự thật.`,
+
+`Có những trận chiến
+không ai nhìn thấy.
+
+Những trận chiến diễn ra trong đầu.
+
+Những trận chiến còn khó hơn cả đề thi.`,
+
+`Tớ biết cậu mạnh mẽ.
+
+Không phải vì cậu chưa từng gục ngã.
+
+Mà vì sau tất cả,
+cậu vẫn đang ở đây.`,
+
+`Có những ngày chỉ việc tiếp tục tồn tại
+đã là một chiến thắng rồi.
+
+Và cậu đã làm được điều đó.`,
+
+`Đừng để một khoảnh khắc khó khăn
+định nghĩa toàn bộ con người mình.`,
+
+`Đừng để vài tháng tồi tệ
+xóa nhòa 12 năm nỗ lực.`,
+
+`Đừng để nỗi sợ hôm nay
+cướp mất cơ hội của ngày mai.`,
+
+`Kỳ thi này không phải là phiên tòa.
+
+Không phải nơi phán xét giá trị của cậu.
+
+Nó chỉ là một cột mốc trên hành trình dài.`,
+
+`Điểm số có thể thay đổi.
+
+Thứ hạng có thể thay đổi.
+
+Nhưng những gì cậu đã học được,
+đã trưởng thành được,
+sẽ còn ở lại rất lâu.`,
+
+`Nếu lo lắng,
+hãy làm từng câu một.
+
+Nếu mệt,
+hãy hít thở thật sâu.
+
+Nếu sợ,
+hãy nhớ mình đã vượt qua những ngày khó hơn.`,
+
+`Cậu không cần hoàn hảo.
+
+Không ai hoàn hảo cả.`,
+
+`Điều duy nhất cần làm là:
+
+Bước vào phòng thi.
+
+Làm hết khả năng của mình.
+
+Rồi bước ra.`,
+
+`Dù kết quả thế nào,
+cậu vẫn là cậu.
+
+Một con người có giá trị.
+
+Một con người đã cố gắng.`,
+
+`Nếu sau này nhìn lại,
+
+tớ mong cậu sẽ tự hào rằng:
+
+Mình đã không bỏ cuộc
+vào thời điểm khó khăn nhất.`,
+
+`Hai ngày tới hãy chiến đấu thật đẹp.
+
+Không phải để chứng minh điều gì với người khác.
+
+Mà để chứng minh với chính mình
+rằng mình vẫn có thể bước tiếp.`,
+
+`Con đường phía trước còn rất dài.
+
+Dài hơn rất nhiều so với kỳ thi này.`,
+
+`Và thế giới này vẫn còn rất nhiều điều
+đáng để cậu nhìn thấy.`,
+
+`Chúc cậu bình tĩnh.
+
+Chúc cậu tự tin.
+
+Chúc cậu nhớ được những gì đã học.
+
+Chúc cậu làm được những gì mình có thể.`,
+
+`Và trên tất cả...
+
+Chúc cậu tiếp tục bước tiếp.`,
+
+`THPTQG 2026
+
+Cố lên nhé.
+
+Tớ tin rằng cậu sẽ làm được. ❤️`
+
+];
+
+const quote = document.getElementById("quote");
+
+let index = 0;
+
+function nextMessage(){
+
+    quote.classList.remove("show");
+
+    setTimeout(()=>{
+
+        quote.innerHTML = messages[index];
+
+        quote.classList.add("show");
+
+        index++;
+
+        if(index >= messages.length){
+            index = 0;
+        }
+
+    },600);
+}
+
+nextMessage();
+
+setInterval(nextMessage,10000);
+
+function playMusic(){
+
+    document.getElementById("bgm").play();
+
+    document.querySelector(".musicBtn").innerHTML =
+    "🎵 Đang phát nhạc";
+}
+
+const stars = document.getElementById("stars");
+
+for(let i=0;i<180;i++){
+
+    let s = document.createElement("div");
+
+    s.classList.add("star");
+
+    let size = Math.random()*3+1;
+
+    s.style.width = size+"px";
+    s.style.height = size+"px";
+
+    s.style.left = Math.random()*100+"%";
+    s.style.top = Math.random()*100+"%";
+
+    s.style.animationDelay =
+    Math.random()*4+"s";
+
+    stars.appendChild(s);
+}
+
+</script>
+
+</body>
+</html>
